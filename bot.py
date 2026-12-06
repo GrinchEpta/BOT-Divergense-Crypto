@@ -173,11 +173,11 @@ def send_telegram_with_photo(message, photo_path, symbol):
         return False
 
     base = get_base_name(symbol)
-    mexc_url = f"https://futures.mexc.com/ru-RU/exchange/{base}_USDT"
-
+    bingx_url = f"https://bingx.com/ru/perpetual/{base}-USDT"
+    
     url = f"https://api.telegram.org/bot{TELEGRAM_TOKEN}/sendPhoto"
     keyboard = {
-        'inline_keyboard': [[{'text': '📊 Открыть фьючерс на MEXC', 'url': mexc_url}]]
+        'inline_keyboard': [[{'text': '📊 Открыть фьючерс на BingX', 'url': bingx_url}]]
     }
 
     try:
